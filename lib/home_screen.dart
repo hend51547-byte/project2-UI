@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_flutter_project/Container_Data.dart';
+import 'package:my_first_flutter_project/widgets/Custom_container.dart';
 import 'package:my_first_flutter_project/widgets/Row.dart';
-import 'package:my_first_flutter_project/widgets/list_view.dart';
+import 'package:my_first_flutter_project/widgets/Search.dart';
+
 import 'package:my_first_flutter_project/widgets/second_ListView.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -37,69 +40,63 @@ class HomeScreen extends StatelessWidget {
 
                 SizedBox(height: 22.57),
 
-                TextFormField(
-                  cursorColor: Color(0xff181B19),
-                  decoration: InputDecoration(
-                    fillColor: Color(0xffF2F3F2),
-                    filled: true,
-                    prefixIcon: Icon(Icons.search, color: Color(0xff181B19)),
-                    hintText: "Search Store",
-                    hintStyle: TextStyle(
-                      fontWeight: FontWeight(600),
-                      color: Color(0xff7C7C7C),
-                    ),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                ),
+                Search(hintItem: "search",),
 
                 SizedBox(height: 30),
                 CustomRow(text: "Exclusive Offer"),
                 SizedBox(height: 20),
 
-                CustomListView(
-                  image: ['assets/banana.png', "assets/apple.png"],
-                  boldText: ["Organic Banana", "Red Apple"],
-                  secondText: ["7pcs, Priceg", " 1kg, Priceg"],
-                  thirdText: ["\$4.99","\$4.99"],
+                SizedBox(
+                  height: 240,
+                  child: ListView.separated(
+                    itemCount: 2,
+                    separatorBuilder: (context, index) {
+                      return SizedBox(width: 10);
+                    },
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      return CustomContainer(data: Exclusive_Offer[index]);
+                    },
+                  ),
                 ),
-
                 SizedBox(height: 30),
                 CustomRow(text: "Best Selling"),
+                SizedBox(height: 20),
 
-                SizedBox(height: 20.28),
-
-                CustomListView(
-                  image: ["assets/pepper.png", "assets/Genger.png"],
-
-                  boldText: ["Red Pepper", "Organic Genger"],
-
-                  secondText: ["1kg, Priceg", "1kg, Priceg"],
-                  thirdText: ["\$4.99","\$4.99"],
+                SizedBox(
+                  height: 240,
+                  child: ListView.separated(
+                    itemCount: 2,
+                    separatorBuilder: (context, index) {
+                      return SizedBox(width: 10);
+                    },
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      return CustomContainer(data:Best_Selling[index] );
+                    },
+                  ),
                 ),
-
                 SizedBox(height: 30),
                 CustomRow(text: "Groceries"),
                 SizedBox(height: 20),
 
-                ListView2(
-                  image: ["assets/pulses.png", "assets/Rice.png"],
-                  text: [" Pulses", " Rice"],
+                ListView2(image: ["assets/pulses.png","assets/Rice.png"], text: ["Pulses","Rice"], color: [Color.fromARGB(255, 239, 196, 150),Color.fromARGB(255, 170, 241, 196)]),
+                SizedBox(height:20 ,),
 
-                  color: [Color(0xffF8A44C), Color(0xff53B175)],
+                SizedBox(
+                  height: 240,
+                  child: ListView.separated(
+                    itemCount: 2,
+                    separatorBuilder: (context, index) {
+                      return SizedBox(width: 10);
+                    },
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      return CustomContainer(data:Groceries[index] );
+                    },
+                  ),
                 ),
-                SizedBox(height: 20),
 
-                CustomListView(
-                  image: ["assets/Beef.png", "assets/chicken.png"],
-
-                  boldText: ["Beef Bone", "Broile Chicken"],
-
-                  secondText: ["1kg, Priceg", "1kg, Pri"],
-                  thirdText: ["\$4.99","\$4.99"],
-                ),
               ],
             ),
           ),

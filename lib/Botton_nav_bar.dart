@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_flutter_project/Beverage.dart';
+import 'package:my_first_flutter_project/Cart_screen.dart';
+import 'package:my_first_flutter_project/Explore_screen2.dart';
+import 'package:my_first_flutter_project/Favourite_screen.dart';
 import 'package:my_first_flutter_project/Sign_Up.dart';
 import 'package:my_first_flutter_project/account_sceen.dart';
+import 'package:my_first_flutter_project/explore_screen.dart';
 import 'package:my_first_flutter_project/home_screen.dart';
 import 'package:my_first_flutter_project/login_screen.dart';
 
@@ -30,9 +34,9 @@ class _BottonNavBarState extends State<BottonNavBar>
 
   int CurrentIndex = 0;
   List<Widget>screens=[HomeScreen(),
-  Beverage(),
-  LoginScreen(),
-  SignUp(),
+  ExploreScreen2(),
+  CartScreen(),
+  FavouriteScreen(),
   AccountSceen()
   ];
 
