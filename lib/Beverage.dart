@@ -19,7 +19,9 @@ class Beverage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(Icons.arrow_back_ios),
+                  InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: Icon(Icons.arrow_back_ios)),
                   Text(
                     "Beverage",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight(400)),

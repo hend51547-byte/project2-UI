@@ -34,7 +34,7 @@ class _BottonNavBarState extends State<BottonNavBar>
 
   int CurrentIndex = 0;
   List<Widget>screens=[HomeScreen(),
-  ExploreScreen2(),
+  ExploreScreen(),
   CartScreen(),
   FavouriteScreen(),
   AccountSceen()

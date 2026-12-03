@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_flutter_project/Botton_nav_bar.dart';
+import 'package:my_first_flutter_project/Sign_Up.dart';
 import 'package:my_first_flutter_project/home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -16,7 +18,12 @@ class LoginScreen extends StatelessWidget {
             children: [
               SizedBox(height: 28.42),
 
-              Center(child: Image.asset("assets/carrot.png")),
+              Center(child: InkWell(
+                
+                onTap: () => Navigator.pop(context),
+                
+                
+                child: Image.asset("assets/carrot.png"))),
 
               SizedBox(height: 100.21),
 
@@ -93,18 +100,28 @@ class LoginScreen extends StatelessWidget {
                   );
                 },
 
-                child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 24.5),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(19),
-                    color: Color(0xff53B175),
+                child: InkWell(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return BottonNavBar();
+                      },
+                    ),
                   ),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(vertical: 24.5),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(19),
+                      color: Color(0xff53B175),
+                    ),
 
-                  child: Center(
-                    child: Text(
-                      "Log In",
-                      style: TextStyle(color: Colors.white),
+                    child: Center(
+                      child: Text(
+                        "Log In",
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                   ),
                 ),
@@ -122,12 +139,26 @@ class LoginScreen extends StatelessWidget {
                       color: Color(0xff181725),
                     ),
                   ),
-                  Text(
-                    " Signup",
-                    style: TextStyle(
-                      fontWeight: FontWeight(600),
-                      fontSize: 14,
-                      color: Color(0xff53B175),
+                  InkWell(
+
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return SignUp();
+                      },
+                    ),
+                  ),
+
+
+
+                    child: Text(
+                      " Signup",
+                      style: TextStyle(
+                        fontWeight: FontWeight(600),
+                        fontSize: 14,
+                        color: Color(0xff53B175),
+                      ),
                     ),
                   ),
                 ],

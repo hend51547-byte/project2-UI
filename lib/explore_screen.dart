@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_flutter_project/Product_type.dart';
 import 'package:my_first_flutter_project/product_mdel.dart';
-import 'package:my_first_flutter_project/widgets/Product_type.dart';
+
 import 'package:my_first_flutter_project/widgets/Search.dart';
 
 class ExploreScreen extends StatelessWidget {

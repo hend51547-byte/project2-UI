@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_flutter_project/Cart_Model.dart';
+import 'package:my_first_flutter_project/home_screen.dart';
 import 'package:my_first_flutter_project/widgets/Custom_Click.dart';
 import 'package:my_first_flutter_project/widgets/Custom_cart.dart';
 
@@ -161,7 +162,7 @@ class CartScreen extends StatelessWidget {
                                         Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 74),
                                           child: Text(
-                                            "Your items has been placcd and is ",
+                                            "Your items has been placd and is ",
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight(400),
@@ -177,9 +178,16 @@ class CartScreen extends StatelessWidget {
                                           ),
                                          
                                         SizedBox(height: 90,),
-                                        CustomClick(title: "Track Order",color: Color(0xff53B175),colorfont: Color(0xffFCFCFC),),
+                                        InkWell(
+                                          onTap: () => Navigator.pop(context),
+                                          
+                                          
+                                          child: CustomClick(title: "Track Order",color: Color(0xff53B175),colorfont: Color(0xffFCFCFC),)),
                                       
-                                        CustomClick(title: "Back to Home",color: Color(0xffFFFFFF),colorfont: Color(0xff181725),),
+                                        InkWell(
+                                          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context)=>HomeScreen())),
+                                          
+                                          child: CustomClick(title: "Back to Home",color: Color(0xffFFFFFF),colorfont: Color(0xff181725),)),
                                       ],
                                     );
                                   },

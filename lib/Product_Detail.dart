@@ -23,7 +23,10 @@ class ProductDetail extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [Icon(Icons.arrow_back_ios), Icon(Icons.upload)],
+                  children: [InkWell(
+                    onTap: () => Navigator.pop(context),
+                    
+                    child: Icon(Icons.arrow_back_ios)), Icon(Icons.upload)],
                 ),
                 Image.asset("assets/Big Apple.png", height: 199, width: 329),
                 SizedBox(height: 34),

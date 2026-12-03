@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_flutter_project/Beverage.dart';
+import 'package:my_first_flutter_project/Explore_screen2.dart';
 
 class ProductMdel {
   String title;
   String image;
   Color color;
+  Widget? page;
 
-  ProductMdel({required this.title, required this.image, required this.color});
+  ProductMdel({required this.title, required this.image, required this.color,this.page});
 }
 
 List<ProductMdel> allPoducts = [
@@ -34,16 +37,19 @@ List<ProductMdel> allPoducts = [
     title: "Dairy & Eggs",
     image: "assets/diary.png",
     color: Color(0xffFDE598),
+    page: ExploreScreen2(),
   ),
   ProductMdel(
     title: "Beverages",
     image: "assets/baverage.png",
     color: Color(0xffB7DFF5),
+    page: Beverage(),
   ),
   ProductMdel(
     title: "Beverages",
     image: "assets/baverage.png",
     color: Color(0xff836AF6),
+    page: Beverage(),
   ),
   ProductMdel(
     title: "Cooking Oil Ghee",

@@ -5,6 +5,7 @@ import 'package:my_first_flutter_project/widgets/Row.dart';
 import 'package:my_first_flutter_project/widgets/Search.dart';
 
 import 'package:my_first_flutter_project/widgets/second_ListView.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
 class HomeScreen extends StatelessWidget {
   const new({super.key});
@@ -40,7 +41,10 @@ class HomeScreen extends StatelessWidget {
 
                 SizedBox(height: 22.57),
 
-                Search(hintItem: "search",),
+                Search(hintItem: "search"),
+                SizedBox(height: 20,),
+
+                HomeSlider(),
 
                 SizedBox(height: 30),
                 CustomRow(text: "Exclusive Offer"),
@@ -72,7 +76,7 @@ class HomeScreen extends StatelessWidget {
                     },
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
-                      return CustomContainer(data:Best_Selling[index] );
+                      return CustomContainer(data: Best_Selling[index]);
                     },
                   ),
                 ),
@@ -80,8 +84,15 @@ class HomeScreen extends StatelessWidget {
                 CustomRow(text: "Groceries"),
                 SizedBox(height: 20),
 
-                ListView2(image: ["assets/pulses.png","assets/Rice.png"], text: ["Pulses","Rice"], color: [Color.fromARGB(255, 239, 196, 150),Color.fromARGB(255, 170, 241, 196)]),
-                SizedBox(height:20 ,),
+                ListView2(
+                  image: ["assets/pulses.png", "assets/Rice.png"],
+                  text: ["Pulses", "Rice"],
+                  color: [
+                    Color.fromARGB(255, 239, 196, 150),
+                    Color.fromARGB(255, 170, 241, 196),
+                  ],
+                ),
+                SizedBox(height: 20),
 
                 SizedBox(
                   height: 240,
@@ -92,16 +103,51 @@ class HomeScreen extends StatelessWidget {
                     },
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
-                      return CustomContainer(data:Groceries[index] );
+                      return CustomContainer(data: Groceries[index]);
                     },
                   ),
                 ),
-
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+List<String> images = [
+    "assets/banner.png",
+      "assets/banner2.png",
+       "assets/banner3.png",
+];
+
+class HomeSlider extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CarouselSlider(
+      options: CarouselOptions(
+        height: 150.0,
+        autoPlay: true,
+        viewportFraction: 1,
+        autoPlayAnimationDuration: Duration(seconds: 1),
+      ),
+
+      items: images.map((i) {
+        return Builder(
+          builder: (BuildContext context) {
+            return Container(
+              width: MediaQuery.of(context).size.width,
+              margin: EdgeInsets.symmetric(horizontal: 5.0),
+              decoration:BoxDecoration(image: DecorationImage(image: Image.asset(i).image,fit: BoxFit.fill),),
+             // child: Image.asset(i),
+              
+            );
+          },
+        );
+      }).toList(),
     );
   }
 }

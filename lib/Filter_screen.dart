@@ -8,21 +8,25 @@ class FilterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Icon(Icons.close),
+        leading: InkWell(
+          
+          onTap: () => Navigator.pop(context),
+          child: Icon(Icons.close)),
         centerTitle: true,
         title: Text("Filters", style: TextStyle(fontWeight: FontWeight(700))),
       ),
 
       body: Container(
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 25),
+
         decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
           color: Color(0xffF2F3F2),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 25),
-            ),
+           
             Text(
               "Categories",
               style: TextStyle(fontSize: 24, fontWeight: FontWeight(600)),

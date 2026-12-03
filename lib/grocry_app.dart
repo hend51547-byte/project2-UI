@@ -21,7 +21,7 @@ class GrocryApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner:false ,
-      home:FilterScreen
+      home:SplashScreen
       (),
     ) ;
   }
